@@ -1,4 +1,4 @@
-# auto-proxy-gateway-go
+# auto-gateway
 
 终端自动代理网关。提供固定代理入口，在多个上游代理间自动选择，上游全部不可用时回退直连。
 
@@ -14,7 +14,7 @@
 ## 使用
 
 ```bash
-auto-proxy-gateway-go [--port 7898] \
+auto-gateway [--port 7898] \
     [--upstream http://127.0.0.1:7897,http://127.0.0.1:7890] \
     [--ttl 3] [--log ~/.local/var/auto-proxy-gateway.log] [--foreground]
 ```
