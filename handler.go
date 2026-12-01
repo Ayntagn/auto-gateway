@@ -47,6 +47,7 @@ func handleConnect(conn net.Conn, target string) {
 			}
 			uconn.Close()
 		}
+		p.invalidate(u)
 	}
 
 	dconn, err := net.DialTimeout("tcp", addr, connectTimeout)
@@ -66,6 +67,9 @@ func handleHTTP(conn net.Conn, req *http.Request) {
 	var err error
 	if u != nil {
 		uconn, err = connectUpstream(u)
+		if err != nil {
+			p.invalidate(u)
+		}
 	}
 	target := req.URL.Host
 	if target == "" {
