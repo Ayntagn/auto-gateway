@@ -1,3 +1,18 @@
-# compiled binary
+# Build and coverage output
+/auto-gateway
 /gateway
+*.test
+*.out
+*.coverprofile
+coverage/
+coverage.xml
+
+# Local editor and system files
+.DS_Store
+.idea/
+.vscode/
+*.iml
+*.swp
+
+# Logs
 *.log
